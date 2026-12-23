@@ -106,6 +106,30 @@ section{padding:84px 0}
 .textback .big{font-family:var(--display);font-size:40px;color:var(--teal);line-height:1;white-space:nowrap}
 .textback p{margin:0;color:#cfe0e1}
 
+.lost{margin-top:64px;border-top:2px solid var(--red);padding-top:44px}
+.lost-kicker{font-family:var(--mono);color:var(--red);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px}
+.lost h3{font-size:clamp(34px,4.6vw,54px);margin-bottom:36px}
+.lost-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.lost-grid>*{min-width:0}
+@media(max-width:900px){.lost-grid{grid-template-columns:1fr;gap:36px}.lost{margin-top:48px}}
+.g-review{margin:0;border:1px solid var(--line);background:var(--panel);padding:30px 32px;box-shadow:14px 14px 0 rgba(255,75,62,.12)}
+@media(max-width:560px){.g-review{padding:24px 20px}}
+.g-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.g-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:var(--red);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:23px}
+.g-top .who{line-height:1.35}
+.g-top .who b{font-size:17px}
+.g-top .who span{display:block;font-family:var(--mono);font-size:11.5px;color:var(--grey);letter-spacing:.06em;text-transform:uppercase}
+.g-stars{margin-left:auto;color:var(--red);font-size:22px;letter-spacing:4px;white-space:nowrap}
+.g-review blockquote{font-size:clamp(21px,2.6vw,27px);line-height:1.45}
+.owner-reply{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.owner-reply .or-label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin:0 0 8px}
+.owner-reply p{margin:0;color:#b9cdce;font-size:16.5px}
+.lost-copy p{color:#c3d5d6;margin:0 0 18px;font-size:17.5px}
+.lost-copy p b{color:#fff}
+.lost-copy .lost-close{border:1px solid var(--teal-dim);background:rgba(0,190,196,.06);padding:20px 22px;color:#cfe0e1;margin:26px 0 0}
+.lost-copy .lost-close b{color:var(--teal)}
+
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
 .step{padding:34px 30px 38px;border-left:1px solid var(--line);background:var(--panel)}
 .step:first-child{border-left:0}
@@ -291,6 +315,30 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;fo
         <div class="textback">
           <div class="big">30s</div>
           <p><b style="color:#fff">Missed-call text-back.</b> When a call to Dias goes unanswered, the caller gets a text within 30 seconds — &ldquo;Sorry we missed you, this is Dias Plumbing. What&rsquo;s going on?&rdquo; — and Jobbie takes it from there. Silence becomes a booked job.</p>
+        </div>
+      </div>
+    </div>
+    <div class="lost">
+      <p class="lost-kicker">The lost customer — still on Google</p>
+      <h3>One missed callback.<br><span style="color:var(--red)">Nine years later, still public.</span></h3>
+      <div class="lost-grid">
+        <figure class="g-review">
+          <div class="g-top">
+            <span class="g-avatar" aria-hidden="true">R</span>
+            <div class="who"><b>Rosie</b><span>Google review · 9 years ago</span></div>
+            <span class="g-stars" role="img" aria-label="Rated 1 out of 5 stars">★☆☆☆☆</span>
+          </div>
+          <blockquote>&ldquo;So unprofessional!!! I called needed a stove hooked up and lady took my information and said I will get a call back soon. No one ever called me back!!!!&rdquo;</blockquote>
+          <div class="owner-reply">
+            <p class="or-label">Owner response · 9 years ago</p>
+            <p>&ldquo;I checked our call log and did not see your name on it.. was this recently?&rdquo;</p>
+          </div>
+        </figure>
+        <div class="lost-copy">
+          <p><b>32 five-star reviews. One 1-star.</b> On a 4.9-star record built over three generations, this is the only black mark — and it isn&rsquo;t about the work. Rosie never got the work. She got a promise of a callback that never came.</p>
+          <p>Nobody caught it, because <b>there was no system to catch it.</b> Her name wasn&rsquo;t even in the call log. One missed callback, and nine years later it&rsquo;s still sitting on your Google listing for every new customer to read.</p>
+          <p>That was 9 years ago. The office still goes dark at 3pm and all weekend — so <b>the window for the next Rosie is wide open</b>, 128 hours a week.</p>
+          <p class="lost-close"><b>Jobbie texts back in 30 seconds.</b> Every missed call gets answered, qualified, and booked — so a missed call never becomes a public review again.</p>
         </div>
       </div>
     </div>
