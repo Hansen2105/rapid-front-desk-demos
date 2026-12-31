@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Rapid Front Desk — the AI front desk that books jobs while you're on them. Jobbie answers, qualifies, and books for local contractors, nights and weekends. Founding-client rate: $497 setup + $247/month." />
+<meta name="description" content="Rapid Front Desk — the AI front desk that books jobs while you're on them. Proudly serving American companies. Jobbie answers, qualifies, and books for local contractors — automatic booking, calendar management, confirmations, reminders, rescheduling, and follow-ups included. Founding-client rate: $497 setup + $247/month." />
 <link rel="icon" href="data:," />
 <title>Rapid Front Desk — Never Miss a Job Again</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -67,9 +67,23 @@
   }
   .topbar .contact-btn:hover{color:#141416;background:#fff}
   .topbar .contact-btn .contact-short{display:none}
+  .usa-badge{
+    display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+    font-family:"Archivo",system-ui,sans-serif;font-weight:600;font-size:13.5px;letter-spacing:.01em;
+    color:#e8e5db;border:1px solid var(--line);border-radius:999px;
+    padding:8px 13px 8px 10px;background:rgba(255,255,255,.03);margin-left:8px;
+  }
+  .usa-flag{width:26px;height:17px;flex:none;display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+  @media (max-width:1080px){
+    .topbar nav a:not(.contact-btn){display:none}
+  }
   @media (max-width:760px){
     .topbar nav a:not(.contact-btn){display:none}
-    .topbar-in{gap:10px;min-height:62px}
+    .topbar-in{gap:8px 10px;min-height:0;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+    .topbar nav{display:contents}
+    .wordmark{order:1}
+    .topbar .contact-btn{order:2;margin-left:auto}
+    .usa-badge{order:3;flex-basis:100%;justify-content:center;margin-left:0;padding:7px 12px;font-size:13px}
     .wordmark{font-size:16.5px}
     .topbar .contact-btn{margin-left:0;padding:10px 16px;font-size:14px}
     .topbar .contact-btn .contact-long{display:none}
@@ -230,6 +244,30 @@
     .consistency{grid-template-columns:1fr}
   }
 
+  /* features */
+  .features{border-top:1px solid var(--line)}
+  .feature-list{border-top:1px solid var(--line)}
+  .feature-row{
+    display:grid;grid-template-columns:72px 1fr 1.25fr;gap:28px;align-items:baseline;
+    padding:25px 0;border-bottom:1px solid var(--line);
+  }
+  .feature-row .f-num{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--strike);font-weight:600}
+  .feature-row h3{font-size:27px}
+  .feature-row p{margin:0;color:var(--muted)}
+  .feature-row p b{color:var(--ink)}
+  .included-bar{
+    margin-top:30px;background:var(--ink);color:#141416;border-radius:var(--radius);
+    padding:26px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;justify-content:space-between;
+  }
+  .included-bar .display{font-size:clamp(26px,3.8vw,38px)}
+  .included-bar .display span{color:var(--strike)}
+  .included-bar .ib-terms{font-family:"IBM Plex Mono",monospace;font-size:13.5px;font-weight:600;line-height:1.6}
+  @media (max-width:760px){
+    .feature-row{grid-template-columns:44px 1fr;gap:6px 14px;padding:21px 0}
+    .feature-row p{grid-column:2}
+    .included-bar{padding:22px 20px}
+  }
+
   /* two doors */
   .doors{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .door-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -328,6 +366,11 @@
   }
   .foot-links a:hover{border-color:var(--strike)}
   .foot-links a span{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--strike);flex:none}
+  .foot-usa{
+    display:flex;align-items:center;gap:11px;margin-top:24px;
+    font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-size:16px;color:#e8e5db;
+  }
+  .foot-usa .usa-flag{width:32px;height:21px}
   .foot-base{
     margin-top:64px;padding-top:22px;border-top:1px solid var(--line);
     display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between;
@@ -429,6 +472,7 @@
       <a href="#doors">Two doors</a>
       <a href="#offer">Founding rate</a>
       <a href="#faq">FAQ</a>
+      <span class="usa-badge"><svg class="usa-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2" fill="#f4f2ec"/><path d="M0 2.46h24v2.46H0zM0 7.38h24v2.46H0zM0 12.3h24v2.46H0z" fill="#b22234"/><path d="M0 0h10.5v8.62H0z" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.8" cy="1.7" r=".65"/><circle cx="4.2" cy="1.7" r=".65"/><circle cx="6.6" cy="1.7" r=".65"/><circle cx="9" cy="1.7" r=".65"/><circle cx="3" cy="3.6" r=".65"/><circle cx="5.4" cy="3.6" r=".65"/><circle cx="7.8" cy="3.6" r=".65"/><circle cx="1.8" cy="5.5" r=".65"/><circle cx="4.2" cy="5.5" r=".65"/><circle cx="6.6" cy="5.5" r=".65"/><circle cx="9" cy="5.5" r=".65"/><circle cx="3" cy="7.3" r=".65"/><circle cx="5.4" cy="7.3" r=".65"/><circle cx="7.8" cy="7.3" r=".65"/></g></svg>Proudly serving American companies</span>
       <a class="contact-btn" href="mailto:getrapidfrontdesk@gmail.com"><span class="contact-long">Email Rapid Front Desk</span><span class="contact-short">Contact Us</span></a>
     </nav>
   </div>
@@ -450,7 +494,7 @@
         </div>
         <div class="price-strip" aria-label="Founding rate for the first 10 founding contractors only: 497 dollars setup plus 247 dollars a month, locked for a year. No job booked in 60 days, month three is free.">
           <span class="ps-num"><b>$497</b> setup + <b>$247</b>/mo</span>
-          <span class="ps-terms"><b>First 10 founding contractors only</b> — locked a full year.<br />No job in 60 days = <b>month three free</b>.</span>
+          <span class="ps-terms"><b>First 10 founding contractors only</b> — locked a full year.<br />Booking, calendar, confirmations, reminders &amp; follow-ups <b>all included</b>.<br />No job in 60 days = <b>month three free</b>.</span>
         </div>
       </div>
 
@@ -560,6 +604,56 @@
     </div>
   </section>
 
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">Everything included</p>
+        <h2>One front desk.<br /><span class="strike">Everything handled.</span></h2>
+        <p>No tiers to climb. No per-minute meter running. The full front desk is in the
+          one founding rate — from day one.</p>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-row">
+          <span class="f-num">01</span>
+          <h3>Automatic booking</h3>
+          <p>Jobbie qualifies the customer and <b>books the visit on the spot</b> — website chat
+            or missed-call text-back, any hour of the week.</p>
+        </div>
+        <div class="feature-row">
+          <span class="f-num">02</span>
+          <h3>Calendar management</h3>
+          <p>Every booking <b>lands on your calendar</b> and hits your phone as a text.
+            Your schedule stays straight without you touching it.</p>
+        </div>
+        <div class="feature-row">
+          <span class="f-num">03</span>
+          <h3>Booking confirmations</h3>
+          <p>The customer gets a <b>confirmation text right away</b> — they know they're on
+            the books, and they stop calling around.</p>
+        </div>
+        <div class="feature-row">
+          <span class="f-num">04</span>
+          <h3>Reminders &amp; rescheduling</h3>
+          <p>Jobbie <b>reminds them before the visit</b>. Plans change? It helps move the
+            appointment instead of losing the job to a no-show.</p>
+        </div>
+        <div class="feature-row">
+          <span class="f-num">05</span>
+          <h3>Automatic follow-ups</h3>
+          <p>Didn't book the first time? Went quiet? Jobbie <b>follows up automatically</b>,
+            so a warm lead doesn't go cold in your inbox.</p>
+        </div>
+      </div>
+
+      <div class="included-bar">
+        <div class="display">All five included. <span>One founding rate.</span></div>
+        <div class="ib-terms">$497 SETUP + $247/MO<br />NO TIERS · NO PER-MINUTE METER</div>
+      </div>
+    </div>
+  </section>
+
   <!-- TWO DOORS -->
   <section class="doors" id="doors">
     <div class="wrap">
@@ -615,6 +709,7 @@
             <li>First 10 founding contractors only — when spot ten fills, this rate closes.</li>
             <li>Half the setup to start. Half when you're live.</li>
             <li>Rate locked for a full year — no creeping increases.</li>
+            <li>Automatic booking, calendar management, confirmations, reminders &amp; rescheduling, and automatic follow-ups — all included. No tiers, no per-minute meter.</li>
             <li>Either door, same price. Design free on a reinvention.</li>
           </ul>
           <div class="offer-ctas">
@@ -673,6 +768,12 @@
             design is free if we reinvent your site.</p>
         </details>
         <details>
+          <summary>What's included?</summary>
+          <p><b>The full front desk:</b> automatic booking, calendar management, booking
+            confirmations, reminders and rescheduling, and automatic follow-ups. All of it
+            in the one founding rate — <b>no tiers, no per-minute meter</b>.</p>
+        </details>
+        <details>
           <summary>What if it books nothing?</summary>
           <p><b>No job booked in your first 60 days, month three is free.</b> Jobbie's job is
             booking yours. If it doesn't, you don't pay for that month.</p>
@@ -719,6 +820,7 @@
         <div class="foot-contact">
           <div class="who">Rapid Front Desk</div>
           <div class="biz">The AI front desk that books jobs while you're on them. Contact our team to get started.</div>
+          <div class="foot-usa"><svg class="usa-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2" fill="#f4f2ec"/><path d="M0 2.46h24v2.46H0zM0 7.38h24v2.46H0zM0 12.3h24v2.46H0z" fill="#b22234"/><path d="M0 0h10.5v8.62H0z" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.8" cy="1.7" r=".65"/><circle cx="4.2" cy="1.7" r=".65"/><circle cx="6.6" cy="1.7" r=".65"/><circle cx="9" cy="1.7" r=".65"/><circle cx="3" cy="3.6" r=".65"/><circle cx="5.4" cy="3.6" r=".65"/><circle cx="7.8" cy="3.6" r=".65"/><circle cx="1.8" cy="5.5" r=".65"/><circle cx="4.2" cy="5.5" r=".65"/><circle cx="6.6" cy="5.5" r=".65"/><circle cx="9" cy="5.5" r=".65"/><circle cx="3" cy="7.3" r=".65"/><circle cx="5.4" cy="7.3" r=".65"/><circle cx="7.8" cy="7.3" r=".65"/></g></svg>Proudly serving American companies</div>
           <div class="foot-links">
             <a href="tel:+14137680630">(413) 768-0630 <span>Call / text us</span></a>
             <a href="mailto:getrapidfrontdesk@gmail.com">getrapidfrontdesk@gmail.com <span>Email us</span></a>
@@ -727,6 +829,7 @@
       </div>
       <div class="foot-base">
         <span>RAPID FRONT DESK</span>
+        <span>PROUDLY SERVING AMERICAN COMPANIES</span>
         <span>FOR CONTRACTORS WHO CAN'T ANSWER EVERY CALL</span>
         <span>FOUNDING RATE $497 + $247/MO · LOCKED A YEAR</span>
       </div>
@@ -889,9 +992,19 @@
   function howAnswer() {
     reply(
       "Simple. Customer reaches out — website chat, or a missed call I text back in about 30 seconds. " +
-      "I qualify them: town, job, urgency, name, phone. I book it. The owner gets a text and a calendar entry. " +
-      "Nights, weekends — any hour.",
+      "I qualify them: town, job, urgency, name, phone. I book it, put it on the calendar, and text the owner. " +
+      "Then I confirm with the customer, remind them before the visit, reschedule if plans change, and follow up " +
+      "automatically with anyone who didn't book. Nights, weekends — any hour. All included in the one founding rate.",
       ["Book a sample job", "What does it cost?"]
+    );
+  }
+
+  function featuresAnswer() {
+    reply(
+      "Full front desk, one rate: <b>automatic booking, calendar management, booking confirmations, " +
+      "reminders and rescheduling, and automatic follow-ups</b>. All included in the founding rate — " +
+      "$497 setup + $247/month, locked a year. No tiers, no per-minute meter.",
+      ["Book a sample job", "Contact our team"]
     );
   }
 
@@ -1014,6 +1127,7 @@
       startBooking(true); return;
     }
     if (isPriceQ(t)) { priceAnswer(); return; }
+    if (!step && /(feature|included|calendar|reminder|reschedul|follow.?up|confirmation|automatic)/.test(t)) { featuresAnswer(); return; }
     if (!step && /(how (does|do|it)|work|what do you do|explain)/.test(t)) { howAnswer(); return; }
     if (!step && /(guarantee|60 days|month three|free month)/.test(t)) {
       reply("Straight deal: <b>no job booked in your first 60 days, month three is free.</b> " +
