@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Rapid Front Desk — the AI front desk that books jobs while you're on them. Jobbie answers, qualifies, and books for local contractors, nights and weekends. Founding-client rate: $497 setup + $247/month." />
+<link rel="icon" href="data:," />
+<title>Rapid Front Desk — Never Miss a Job Again</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0c0d0f;
+    --bg-2:#121317;
+    --panel:#17181d;
+    --line:#26272e;
+    --ink:#f4f2ec;
+    --muted:#a7a49b;
+    --strike:#ff4d00;
+    --strike-ink:#140a04;
+    --green:#3ddc84;
+    --radius:14px;
+    --display:"Anton","Arial Narrow Bold","Franklin Gothic Medium Cond","Impact",sans-serif;
+    --bottom-pad:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Barlow",system-ui,sans-serif;
+    font-size:17px;line-height:1.55;
+    padding-bottom:var(--bottom-pad);
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--strike);color:var(--strike-ink)}
+  a{color:inherit}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.display{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.98;letter-spacing:.01em;margin:0}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .strike{color:var(--strike)}
+  .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    background:rgba(12,13,15,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex;align-items:center;gap:16px;min-height:68px}
+  .wordmark{
+    font-family:"Archivo",system-ui,sans-serif;font-weight:800;
+    font-size:19px;letter-spacing:-.025em;text-decoration:none;white-space:nowrap;
+  }
+  .wordmark b{color:var(--strike);font-weight:800}
+  .topbar nav{margin-left:auto;display:flex;align-items:center;gap:4px;font-family:"Archivo",system-ui,sans-serif}
+  .topbar nav a{
+    text-decoration:none;font-weight:600;font-size:14.5px;letter-spacing:.005em;color:#c9c6bd;
+    padding:10px 12px;min-height:42px;display:inline-flex;align-items:center;border-radius:999px;
+  }
+  .topbar nav a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+  .topbar .contact-btn{
+    margin-left:10px;background:var(--ink);color:#141416;
+    padding:11px 20px;font-weight:700;white-space:nowrap;
+  }
+  .topbar .contact-btn:hover{color:#141416;background:#fff}
+  .topbar .contact-btn .contact-short{display:none}
+  @media (max-width:760px){
+    .topbar nav a:not(.contact-btn){display:none}
+    .topbar-in{gap:10px;min-height:62px}
+    .wordmark{font-size:16.5px}
+    .topbar .contact-btn{margin-left:0;padding:10px 16px;font-size:14px}
+    .topbar .contact-btn .contact-long{display:none}
+    .topbar .contact-btn .contact-short{display:inline}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),
+      radial-gradient(900px 520px at 85% -10%,rgba(255,77,0,.16),transparent 60%),
+      var(--bg);
+    background-size:56px 56px,56px 56px,auto,auto;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-in{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:48px;
+    padding:72px 20px 84px;align-items:center;
+  }
+  .hero-kicker{
+    display:flex;align-items:center;gap:12px;
+    font-family:"Archivo",system-ui,sans-serif;font-weight:600;font-size:14.5px;letter-spacing:.01em;
+    color:#c9c6bd;margin:0 0 22px;
+  }
+  .hero-kicker::before{content:"";width:34px;height:3px;background:var(--strike);flex:none}
+  .hero h1{font-size:clamp(58px,9.5vw,118px)}
+  .hero-sub{font-size:clamp(18px,2.4vw,21px);color:#d8d5cc;max-width:34em;margin:26px 0 0}
+  .hero-sub strong{color:var(--ink)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    font-weight:700;font-size:16px;border-radius:10px;padding:15px 22px;min-height:52px;
+    border:1px solid transparent;transition:filter .15s ease,border-color .15s ease;
+  }
+  .btn-strike{background:var(--strike);color:var(--strike-ink)}
+  .btn-strike:hover{filter:brightness(1.1)}
+  .btn-ghost{border-color:#3a3b44;color:var(--ink);background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{border-color:var(--muted)}
+  .hero-proof{
+    margin-top:30px;padding-top:20px;border-top:1px solid var(--line);
+    font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:8px 22px;
+  }
+  .hero-proof b{color:var(--ink);font-weight:600}
+
+  /* phone mock */
+  .phone-col{justify-self:center;width:min(370px,100%)}
+  .phone{
+    background:#101116;border:1px solid #2c2d35;border-radius:30px;
+    padding:18px 16px 20px;box-shadow:0 30px 70px rgba(0,0,0,.55);
+  }
+  .phone-head{display:flex;align-items:center;gap:10px;padding:2px 4px 14px;border-bottom:1px solid var(--line)}
+  .avatar{
+    width:38px;height:38px;border-radius:50%;flex:none;
+    background:var(--strike);color:var(--strike-ink);
+    font-family:var(--display);display:grid;place-items:center;font-size:18px;
+  }
+  .phone-head .who{font-weight:700;line-height:1.15}
+  .phone-head .duty{font-size:13px;color:var(--green);display:flex;align-items:center;gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+  .phone-head .clock{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
+  .msgs{display:flex;flex-direction:column;gap:10px;padding-top:16px}
+  .sysline{
+    align-self:center;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-align:center;
+  }
+  .sysline b{color:var(--strike);font-weight:600}
+  .bubble{max-width:86%;padding:11px 14px;border-radius:16px;font-size:15.5px;line-height:1.45}
+  .bubble.them{align-self:flex-end;background:#26272f;border-bottom-right-radius:5px}
+  .bubble.jobbie{align-self:flex-start;background:#1d2b22;border:1px solid #2c4636;border-bottom-left-radius:5px}
+  .bubble .from{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .owner-card{
+    margin-top:6px;background:var(--ink);color:#141416;border-radius:14px;padding:14px 16px;
+  }
+  .owner-card .oc-label{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--strike);font-weight:600}
+  .owner-card .oc-title{font-family:var(--display);text-transform:uppercase;font-size:21px;margin:4px 0 2px}
+  .owner-card .oc-meta{font-size:14.5px;color:#44434a}
+  .phone-caption{text-align:center;color:var(--muted);font-size:13.5px;margin:14px 0 0;font-family:"IBM Plex Mono",monospace}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .msgs>*{animation:rise .5s ease both}
+  .msgs>*:nth-child(2){animation-delay:.35s}.msgs>*:nth-child(3){animation-delay:.8s}
+  .msgs>*:nth-child(4){animation-delay:1.25s}.msgs>*:nth-child(5){animation-delay:1.7s}
+  .msgs>*:nth-child(6){animation-delay:2.15s}.msgs>*:nth-child(7){animation-delay:2.6s}
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr;gap:28px;padding:28px 20px 48px}
+    .hero h1{font-size:clamp(46px,13vw,64px)}
+    .hero-kicker{margin-bottom:14px;font-size:13.5px}
+    .hero-sub{margin-top:16px;font-size:17.5px}
+    .hero-ctas{margin-top:20px;gap:10px}
+    .hero-ctas .btn{flex:1;justify-content:center;padding:14px 8px;font-size:15px;white-space:nowrap;min-height:52px}
+    .price-strip{margin-top:18px;padding:13px 15px;gap:4px 14px}
+    .price-strip .ps-num{font-size:27px}
+    .price-strip .ps-terms{font-size:14px}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0}
+  .sec-head{max-width:760px;margin-bottom:44px}
+  .sec-head h2{font-size:clamp(40px,6vw,64px)}
+  .sec-head p{color:var(--muted);font-size:18px;margin:18px 0 0}
+  .sec-tag{
+    font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--strike);margin:0 0 16px;
+  }
+
+  /* leak */
+  .leak{background:var(--bg-2);border-bottom:1px solid var(--line)}
+  .weekbar{margin:8px 0 14px}
+  .weekbar-track{display:flex;height:64px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .weekbar .covered{width:23.8%;background:#2a2b33;display:flex;align-items:center;padding:0 16px;min-width:0}
+  .weekbar .uncovered{
+    flex:1;background:repeating-linear-gradient(-45deg,var(--strike) 0 14px,#e04400 14px 28px);
+    color:var(--strike-ink);display:flex;align-items:center;justify-content:flex-end;padding:0 18px;min-width:0;
+  }
+  .weekbar .wb-num{font-family:var(--display);font-size:26px;line-height:1;white-space:nowrap}
+  .weekbar-labels{display:flex;justify-content:space-between;gap:16px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+  .weekbar-labels b{color:var(--ink);font-weight:600}
+  .leak-rows{margin-top:52px;border-top:1px solid var(--line)}
+  .leak-row{
+    display:grid;grid-template-columns:190px 1fr 1.2fr;gap:28px;align-items:baseline;
+    padding:26px 0;border-bottom:1px solid var(--line);
+  }
+  .leak-row .when{font-family:var(--display);font-size:30px;text-transform:uppercase;color:var(--strike)}
+  .leak-row h3{font-size:24px}
+  .leak-row p{margin:0;color:var(--muted)}
+  @media (max-width:760px){
+    .leak-row{grid-template-columns:1fr;gap:6px;padding:22px 0}
+    .weekbar .covered{padding:0 10px}
+    .weekbar .wb-num{font-size:20px}
+    section{padding:60px 0}
+  }
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 26px 30px;position:relative;overflow:hidden;
+  }
+  .step .num{
+    font-family:var(--display);font-size:84px;line-height:1;
+    color:var(--strike);display:block;margin-bottom:18px;
+  }
+  .step h3{font-size:26px;margin-bottom:10px}
+  .step p{margin:0;color:var(--muted)}
+  .step p b{color:var(--ink)}
+  .consistency{
+    margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 28px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;
+    background:linear-gradient(120deg,rgba(255,77,0,.10),transparent 55%),var(--bg-2);
+  }
+  .consistency .display{font-size:clamp(30px,4.4vw,44px)}
+  .consistency p{margin:0;color:var(--muted);font-size:17.5px}
+  .consistency p b{color:var(--ink)}
+  @media (max-width:860px){
+    .steps{grid-template-columns:1fr}
+    .consistency{grid-template-columns:1fr}
+  }
+
+  /* two doors */
+  .doors{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .door-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .door{
+    border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;background:var(--bg);
+    display:flex;flex-direction:column;
+  }
+  .door .door-tag{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--strike);margin:0 0 14px}
+  .door h3{font-size:clamp(32px,4.6vw,44px);margin-bottom:14px}
+  .door p{color:var(--muted);margin:0 0 14px}
+  .door ul{margin:6px 0 0;padding:0;list-style:none}
+  .door li{padding:9px 0 9px 30px;position:relative;border-top:1px solid var(--line);color:#d8d5cc}
+  .door li::before{
+    content:"";position:absolute;left:2px;top:16px;width:14px;height:8px;
+    border-left:3px solid var(--strike);border-bottom:3px solid var(--strike);transform:rotate(-45deg);
+  }
+  .doors-note{
+    margin-top:22px;text-align:center;font-family:"IBM Plex Mono",monospace;
+    font-size:14.5px;color:var(--muted);
+  }
+  .doors-note b{color:var(--ink)}
+  @media (max-width:820px){.door-grid{grid-template-columns:1fr}}
+
+  /* offer */
+  .offer{background:var(--strike);color:var(--strike-ink)}
+  .offer .sec-tag{color:var(--strike-ink);opacity:.75}
+  .offer-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:start}
+  .offer h2{font-size:clamp(42px,6.4vw,70px)}
+  .price-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;margin-top:30px}
+  .price-big{font-family:var(--display);font-size:clamp(56px,8vw,88px);line-height:1}
+  .price-what{font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.04em}
+  .offer-terms{margin:22px 0 0;padding:0;list-style:none;font-size:18px;font-weight:600}
+  .offer-terms li{padding:10px 0;border-top:2px solid rgba(20,10,4,.25)}
+  .guarantee{
+    background:#0c0d0f;color:var(--ink);border-radius:var(--radius);padding:32px 30px;
+  }
+  .guarantee .g-tag{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--strike);margin:0 0 14px}
+  .guarantee .display{font-size:clamp(30px,4.2vw,40px)}
+  .guarantee p{color:var(--muted);margin:16px 0 0}
+  .offer-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .btn-dark{background:#0c0d0f;color:var(--ink)}
+  .btn-dark:hover{filter:brightness(1.5)}
+  .btn-outline-dark{border-color:rgba(20,10,4,.55);color:var(--strike-ink)}
+  .btn-outline-dark:hover{border-color:var(--strike-ink)}
+  .offer-fine{margin-top:20px;font-size:15.5px;font-weight:600;opacity:.8;max-width:44em}
+  @media (max-width:860px){.offer-grid{grid-template-columns:1fr}}
+
+  /* demo */
+  .demo-in{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .demo h2{font-size:clamp(40px,6vw,62px)}
+  .demo p.lede{color:var(--muted);font-size:18px;margin:18px 0 0;max-width:32em}
+  .demo-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .demo-note{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);margin-top:18px}
+  .demo-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:8px 26px;
+  }
+  .demo-card .row{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .demo-card .row:last-child{border-bottom:0}
+  .demo-card .row .t{font-family:"IBM Plex Mono",monospace;color:var(--strike);font-size:14px;flex:none;width:74px}
+  .demo-card .row p{margin:0;color:#d8d5cc}
+  @media (max-width:860px){.demo-in{grid-template-columns:1fr;gap:34px}}
+
+  /* faq */
+  .faq{background:var(--bg-2);border-top:1px solid var(--line)}
+  .faq-list{max-width:840px}
+  details{border-bottom:1px solid var(--line)}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{
+    list-style:none;cursor:pointer;padding:22px 44px 22px 0;position:relative;
+    font-family:var(--display);text-transform:uppercase;font-size:21px;letter-spacing:.02em;
+    min-height:44px;display:flex;align-items:center;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    font-family:"Barlow",sans-serif;font-size:28px;font-weight:600;color:var(--strike);
+  }
+  details[open] summary::after{content:"–"}
+  details p{margin:0 0 24px;color:var(--muted);max-width:46em}
+  details p b{color:var(--ink)}
+  details a{color:var(--strike);font-weight:600}
+
+  /* footer */
+  footer{padding:84px 0 110px;border-top:1px solid var(--line)}
+  footer h2{font-size:clamp(46px,8vw,88px)}
+  .foot-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:end}
+  .foot-contact{font-size:19px}
+  .foot-contact .who{font-weight:700;font-size:22px}
+  .foot-contact .biz{color:var(--muted)}
+  .foot-links{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+  .foot-links a{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-height:56px;
+    text-decoration:none;font-weight:700;font-size:18px;background:var(--bg-2);
+    overflow-wrap:anywhere;
+  }
+  .foot-links a:hover{border-color:var(--strike)}
+  .foot-links a span{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--strike);flex:none}
+  .foot-base{
+    margin-top:64px;padding-top:22px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between;
+    font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);
+  }
+  @media (max-width:820px){.foot-grid{grid-template-columns:1fr}}
+
+  /* price strip in hero — transparent pricing up front */
+  .price-strip{
+    margin-top:26px;border:1px solid #3a3b44;border-radius:12px;padding:16px 18px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;background:rgba(255,255,255,.03);
+  }
+  .price-strip .ps-num{font-family:var(--display);font-size:34px;line-height:1;text-transform:uppercase}
+  .price-strip .ps-num b{color:var(--strike);font-weight:400}
+  .price-strip .ps-terms{color:var(--muted);font-size:15px;font-weight:600;line-height:1.4}
+  .price-strip .ps-terms b{color:var(--ink)}
+
+  @media (max-width:760px){
+    footer{padding-bottom:96px}
+  }
+
+  /* ---------- Jobbie chat ---------- */
+  .launcher{
+    position:fixed;right:18px;z-index:60;
+    bottom:calc(18px + var(--bottom-pad));
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--strike);color:var(--strike-ink);border:0;border-radius:999px;
+    padding:14px 20px 14px 14px;font-weight:800;font-size:16px;min-height:54px;
+    max-width:calc(100vw - 24px);white-space:nowrap;
+    box-shadow:0 14px 34px rgba(0,0,0,.5);
+  }
+  .launcher .avatar{width:32px;height:32px;font-size:16px;background:var(--strike-ink);color:var(--strike)}
+  .launcher .live-dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(61,220,132,.25)}
+  .launcher:hover{filter:brightness(1.08)}
+  .chat{
+    position:fixed;right:18px;z-index:70;
+    bottom:calc(18px + var(--bottom-pad));
+    width:min(398px,calc(100vw - 24px));
+    height:min(640px,calc(100dvh - 40px - var(--bottom-pad)));
+    background:#101116;border:1px solid #2e2f38;border-radius:20px;
+    display:none;flex-direction:column;overflow:hidden;
+    box-shadow:0 34px 80px rgba(0,0,0,.65);
+  }
+  .chat.open{display:flex}
+  .chat-head{
+    display:flex;align-items:center;gap:11px;padding:14px 16px;
+    background:var(--bg-2);border-bottom:1px solid var(--line);flex:none;
+  }
+  .chat-head .who{font-weight:700;line-height:1.15}
+  .chat-head .duty{font-size:13px;color:var(--green);display:flex;align-items:center;gap:6px}
+  .chat-close{
+    margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--ink);
+    width:40px;height:40px;border-radius:10px;font-size:19px;line-height:1;flex:none;
+  }
+  .chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .chat-body .bubble{font-size:15.5px}
+  .chat-body .bubble.me{align-self:flex-end;background:var(--strike);color:var(--strike-ink);border-bottom-right-radius:5px;font-weight:600}
+  .chat-body .bubble.bot{align-self:flex-start;background:#1e1f26;border:1px solid var(--line);border-bottom-left-radius:5px}
+  .chat-body .bubble a{color:var(--strike);font-weight:700}
+  .chat-body .owner-card{align-self:stretch}
+  .typing{align-self:flex-start;background:#1e1f26;border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:5px;padding:13px 16px;display:flex;gap:5px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px;flex:none}
+  .chip{
+    background:transparent;border:1px solid #3a3b44;color:var(--ink);border-radius:999px;
+    padding:10px 15px;font-size:14.5px;font-weight:600;min-height:40px;
+  }
+  .chip:hover{border-color:var(--strike);color:var(--strike)}
+  .chat-form{display:flex;gap:10px;padding:12px;border-top:1px solid var(--line);background:var(--bg-2);flex:none}
+  .chat-form input{
+    flex:1;min-width:0;background:#0c0d0f;border:1px solid #33343e;border-radius:10px;
+    color:var(--ink);font:inherit;font-size:16px;padding:12px 14px;min-height:48px;
+  }
+  .chat-form input:focus{outline:2px solid var(--strike);outline-offset:1px}
+  .chat-form button{
+    background:var(--strike);color:var(--strike-ink);border:0;border-radius:10px;
+    font-weight:800;padding:0 20px;min-height:48px;font-size:15.5px;flex:none;
+  }
+  @media (max-width:480px){
+    .chat{right:12px}
+    .launcher{right:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .msgs>*{animation:none}
+    .typing i{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="wordmark" href="#top">Rapid <b>Front Desk</b></a>
+    <nav aria-label="Page">
+      <a href="#how">How it works</a>
+      <a href="#doors">Two doors</a>
+      <a href="#offer">Founding rate</a>
+      <a href="#faq">FAQ</a>
+      <a class="contact-btn" href="mailto:getrapidfrontdesk@gmail.com"><span class="contact-long">Email Rapid Front Desk</span><span class="contact-short">Contact Us</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <p class="hero-kicker">For contractors who can't answer every call</p>
+        <h1>Never miss<br />a <span class="strike">job</span> <span class="outline">again.</span></h1>
+        <p class="hero-sub"><strong>Jobbie is your front desk.</strong> It answers your website and
+          texts back missed calls — nights, weekends, on a job. It books the job and texts you. Done.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-strike" type="button" data-chat-action="booking">Book a sample job →</button>
+          <button class="btn btn-ghost" type="button" data-open-chat>Talk to Jobbie</button>
+        </div>
+        <div class="price-strip" aria-label="Founding rate for the first 10 founding contractors only: 497 dollars setup plus 247 dollars a month, locked for a year. No job booked in 60 days, month three is free.">
+          <span class="ps-num"><b>$497</b> setup + <b>$247</b>/mo</span>
+          <span class="ps-terms"><b>First 10 founding contractors only</b> — locked a full year.<br />No job in 60 days = <b>month three free</b>.</span>
+        </div>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone" aria-label="Sample conversation showing a missed call turned into a booked job">
+          <div class="phone-head">
+            <div class="avatar" aria-hidden="true">J</div>
+            <div>
+              <div class="who">Jobbie</div>
+              <div class="duty"><span class="dot"></span> On duty — always</div>
+            </div>
+            <div class="clock">9:41 PM</div>
+          </div>
+          <div class="msgs">
+            <div class="sysline">MISSED CALL · <b>TEXTED BACK IN ~30 SECONDS</b></div>
+            <div class="bubble jobbie"><span class="from">Jobbie</span>Sorry we missed you — this is Jobbie at the front desk. What do you need done?</div>
+            <div class="bubble them">Water heater's leaking. I'm in Springfield.</div>
+            <div class="bubble jobbie"><span class="from">Jobbie</span>Got it. Is water still coming out, or is it shut off?</div>
+            <div class="bubble them">Shut off. Can someone come tomorrow morning?</div>
+            <div class="bubble jobbie"><span class="from">Jobbie</span>Booked — tomorrow, 8–10 AM. Confirmation text is on its way. Anything else?</div>
+            <div class="owner-card">
+              <div class="oc-label">Text to the owner</div>
+              <div class="oc-title">New booking</div>
+              <div class="oc-meta">Water heater leak · Springfield · Tomorrow 8–10 AM<br />Name &amp; number attached. Calendar entry made.</div>
+            </div>
+          </div>
+        </div>
+        <p class="phone-caption">SAMPLE CONVERSATION — RUN A REAL ONE BELOW</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE LEAK -->
+  <section class="leak" id="leak">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">The leak</p>
+        <h2>Your week has 168 hours.<br />Your office covers <span class="strike">40.</span></h2>
+        <p>The other 128, you're working, driving, or asleep. A homeowner with a leak won't wait.
+          They call the next name on the list. That job is gone.</p>
+      </div>
+
+      <div class="weekbar" role="img" aria-label="Of 168 hours in a week, about 40 are covered by office hours and about 128 are not.">
+        <div class="weekbar-track">
+          <div class="covered"><span class="wb-num">40 HRS</span></div>
+          <div class="uncovered"><span class="wb-num">128 HRS UNCOVERED</span></div>
+        </div>
+        <div class="weekbar-labels">
+          <span><b>OFFICE HOURS</b> — someone might answer</span>
+          <span><b>NIGHTS · WEEKENDS · ON THE TOOLS</b> — Jobbie answers</span>
+        </div>
+      </div>
+
+      <div class="leak-rows">
+        <div class="leak-row">
+          <div class="when">6:30 AM</div>
+          <h3>You're already on site</h3>
+          <p>Hands full. Phone in the truck. Jobbie texts the caller back in about 30 seconds and starts the booking.</p>
+        </div>
+        <div class="leak-row">
+          <div class="when">9:41 PM</div>
+          <h3>The job can't wait till morning</h3>
+          <p>No heat. Water through the ceiling. That customer books whoever answers first. Jobbie answers first.</p>
+        </div>
+        <div class="leak-row">
+          <div class="when">Sunday</div>
+          <h3>Your day off stays yours</h3>
+          <p>Jobbie works the weekend. You get one text: job booked. Then you get on with your day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">How it works</p>
+        <h2>Customer reaches out.<br />Jobbie books it. <span class="strike">You show up.</span></h2>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>They reach out, any hour</h3>
+          <p>On your website chat, or a missed call. Missed callers get a <b>text back in about 30 seconds</b>.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>Jobbie qualifies &amp; books</h3>
+          <p>Short, straight questions: <b>town, job, how urgent, name, phone</b>. Then it books the visit.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>You get the text</h3>
+          <p>Each booking hits your phone as a <b>text, with a calendar entry</b>. Nothing to log into. Nothing to check.</p>
+        </div>
+      </div>
+
+      <div class="consistency">
+        <div class="display">Same answer.<br />Every caller.<br /><span class="strike">Every hour.</span></div>
+        <p>That's the whole point: <b>consistency</b>. Jobbie never has a bad day. It never forgets
+          to ask for the number. It sounds like your business — <b>your words, photos, colors,
+          and services</b>. Want a change? Just ask. And if Jobbie doesn't know something, it
+          doesn't guess. It sends it straight to you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TWO DOORS -->
+  <section class="doors" id="doors">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">Two doors · same price</p>
+        <h2>Pick a door.<br />The price <span class="strike">doesn't move.</span></h2>
+        <p>New site or your site as-is — Jobbie works the same. Same founding rate either way.</p>
+      </div>
+
+      <div class="door-grid">
+        <div class="door">
+          <p class="door-tag">Door 01</p>
+          <h3>Reinvent it</h3>
+          <p>We rebuild your website around Jobbie. Built for one thing: turning visitors into booked jobs.</p>
+          <ul>
+            <li>The design is free</li>
+            <li>Your photos, your services, your towns</li>
+            <li>Jobbie front and center, booking around the clock</li>
+            <li>Missed-call text-back included</li>
+          </ul>
+        </div>
+        <div class="door">
+          <p class="door-tag">Door 02</p>
+          <h3>Bolt it on</h3>
+          <p>Jobbie goes on your website exactly as it stands. Nothing else changes.
+            <b style="color:var(--ink)">Your site stays yours.</b></p>
+          <ul>
+            <li>Your website untouched, your number untouched</li>
+            <li>Jobbie added as your on-call front desk</li>
+            <li>Bookings still arrive as texts, with calendar entries</li>
+            <li>Missed-call text-back included</li>
+          </ul>
+        </div>
+      </div>
+      <p class="doors-note">EITHER DOOR: <b>$497 SETUP + $247/MONTH</b> · FOUNDING RATE, LOCKED A FULL YEAR</p>
+    </div>
+  </section>
+
+  <!-- FOUNDING OFFER -->
+  <section class="offer" id="offer">
+    <div class="wrap">
+      <div class="offer-grid">
+        <div>
+          <p class="sec-tag">The founding-client offer · first 10 only</p>
+          <h2>First 10 get<br />the founding rate.</h2>
+          <div class="price-line">
+            <span class="price-big">$497</span>
+            <span class="price-what">setup</span>
+            <span class="price-big">+ $247</span>
+            <span class="price-what">/ month</span>
+          </div>
+          <ul class="offer-terms">
+            <li>First 10 founding contractors only — when spot ten fills, this rate closes.</li>
+            <li>Half the setup to start. Half when you're live.</li>
+            <li>Rate locked for a full year — no creeping increases.</li>
+            <li>Either door, same price. Design free on a reinvention.</li>
+          </ul>
+          <div class="offer-ctas">
+            <a class="btn btn-dark" href="tel:+14137680630">Call Rapid Front Desk — (413) 768-0630</a>
+            <a class="btn btn-outline-dark" href="mailto:getrapidfrontdesk@gmail.com">Email Rapid Front Desk</a>
+          </div>
+          <p class="offer-fine">Ten founding spots, and that's it. Get in as one of the first 10
+            and this rate stays yours for the full year.</p>
+        </div>
+        <div class="guarantee">
+          <p class="g-tag">The guarantee</p>
+          <div class="display">No job booked in your first 60 days?</div>
+          <div class="display strike" style="margin-top:10px">Month three is free.</div>
+          <p>Jobbie's whole job is booking yours. If it doesn't book one in the first 60 days,
+            you don't pay for month three. Simple as that.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE DEMO -->
+  <section class="demo" id="demo">
+    <div class="wrap demo-in">
+      <div>
+        <p class="sec-tag">Live demo</p>
+        <h2>Don't take our word.<br /><span class="strike">Talk to Jobbie.</span></h2>
+        <p class="lede">Jobbie is live on this page. Same front desk that would work yours.
+          Ask the price, or book a sample job and see the text the owner gets.</p>
+        <div class="demo-actions">
+          <button class="btn btn-strike" type="button" data-chat-action="booking">Book a sample job</button>
+          <button class="btn btn-ghost" type="button" data-chat-action="price">What does it cost?</button>
+        </div>
+        <p class="demo-note">DEMO ONLY — SAMPLE BOOKINGS STAY ON THIS PAGE. NOTHING IS SENT.</p>
+      </div>
+      <div class="demo-card" aria-label="What Jobbie does on a job">
+        <div class="row"><span class="t">0:00</span><p><b>Answers.</b> Website chat or missed-call text-back, about 30 seconds, any hour.</p></div>
+        <div class="row"><span class="t">0:30</span><p><b>Qualifies.</b> Town, job, urgency, name, phone. Straight questions only.</p></div>
+        <div class="row"><span class="t">1:00</span><p><b>Books.</b> A real appointment, confirmed with the customer.</p></div>
+        <div class="row"><span class="t">1:05</span><p><b>Texts you.</b> The booking, on your phone, with a calendar entry made.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">Straight answers</p>
+        <h2>Asked by every<br />contractor <span class="strike">so far.</span></h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>What does it cost?</summary>
+          <p><b>$497 setup + $247/month.</b> That's the founding rate, locked for a full year.
+            Half the setup to start, half when you're live. Same price either door — and the
+            design is free if we reinvent your site.</p>
+        </details>
+        <details>
+          <summary>What if it books nothing?</summary>
+          <p><b>No job booked in your first 60 days, month three is free.</b> Jobbie's job is
+            booking yours. If it doesn't, you don't pay for that month.</p>
+        </details>
+        <details>
+          <summary>Do I keep my phone number?</summary>
+          <p><b>Yes — untouched.</b> Your number stays your number. Jobbie works your website and
+            texts back the callers you miss; nothing about how customers reach you changes.</p>
+        </details>
+        <details>
+          <summary>Do I have to redo my website?</summary>
+          <p><b>No.</b> That's door two: Jobbie bolts onto your current website exactly as it
+            stands, and the site stays yours. If you'd rather have it reinvented around Jobbie,
+            that's door one — design free, same price.</p>
+        </details>
+        <details>
+          <summary>What if Jobbie doesn't know something?</summary>
+          <p>It doesn't guess on your business. It takes the customer's name and number and
+            <b>routes it straight to you</b>, so you can call back with the real answer.</p>
+        </details>
+        <details>
+          <summary>Can Jobbie sound like us?</summary>
+          <p><b>Yes.</b> Wording, photos, colors, services, how Jobbie talks — it's your front
+            desk, so it should sound like your crew. You just ask and it changes.</p>
+        </details>
+        <details>
+          <summary>Am I locked into a contract?</summary>
+          <p>The founding rate — $497 setup + $247/month — is <b>locked for a full year</b>.
+            For terms beyond that, contact our team and we'll lay it out in plain English:
+            <a href="tel:+14137680630">(413) 768-0630</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <p class="sec-tag">Next step</p>
+          <h2>Talk to our team.<br /><span class="strike">Get Jobbie on duty.</span></h2>
+        </div>
+        <div class="foot-contact">
+          <div class="who">Rapid Front Desk</div>
+          <div class="biz">The AI front desk that books jobs while you're on them. Contact our team to get started.</div>
+          <div class="foot-links">
+            <a href="tel:+14137680630">(413) 768-0630 <span>Call / text us</span></a>
+            <a href="mailto:getrapidfrontdesk@gmail.com">getrapidfrontdesk@gmail.com <span>Email us</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-base">
+        <span>RAPID FRONT DESK</span>
+        <span>FOR CONTRACTORS WHO CAN'T ANSWER EVERY CALL</span>
+        <span>FOUNDING RATE $497 + $247/MO · LOCKED A YEAR</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- JOBBIE LAUNCHER + CHAT -->
+<button class="launcher" id="launcher" type="button" aria-haspopup="dialog" aria-controls="chat" aria-expanded="false">
+  <span class="avatar" aria-hidden="true">J</span>
+  Talk to Jobbie
+  <span class="live-dot" aria-hidden="true"></span>
+</button>
+
+<div class="chat" id="chat" role="dialog" aria-modal="false" aria-label="Chat with Jobbie, the Rapid Front Desk assistant">
+  <div class="chat-head">
+    <div class="avatar" aria-hidden="true">J</div>
+    <div>
+      <div class="who">Jobbie</div>
+      <div class="duty"><span class="dot"></span> On duty — answers in seconds</div>
+    </div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" autocomplete="off" placeholder="Type here…" aria-label="Message Jobbie" />
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var chat = document.getElementById("chat");
+  var launcher = document.getElementById("launcher");
+  var closeBtn = document.getElementById("chatClose");
+  var body = document.getElementById("chatBody");
+  var chipsEl = document.getElementById("chips");
+  var form = document.getElementById("chatForm");
+  var input = document.getElementById("chatInput");
+
+  var greeted = false;
+  var step = null;          // current booking step, or null when just chatting
+  var booking = {};         // collected sample-booking answers
+  var busy = false;
+
+  var PHONE = "(413) 768-0630";
+  var EMAIL = "getrapidfrontdesk@gmail.com";
+
+  function esc(s) {
+    return s.replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function scrollDown() {
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function addBubble(text, who) {
+    var div = document.createElement("div");
+    div.className = "bubble " + who;
+    div.innerHTML = text;
+    body.appendChild(div);
+    scrollDown();
+    return div;
+  }
+
+  function setChips(list) {
+    chipsEl.innerHTML = "";
+    (list || []).forEach(function (label) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = label;
+      b.addEventListener("click", function () { handleUser(label); });
+      chipsEl.appendChild(b);
+    });
+  }
+
+  /* Jobbie replies with a short typing beat, operator-style. */
+  function reply(text, chips, after) {
+    busy = true;
+    setChips([]);
+    var t = document.createElement("div");
+    t.className = "typing";
+    t.innerHTML = "<i></i><i></i><i></i>";
+    body.appendChild(t);
+    scrollDown();
+    setTimeout(function () {
+      t.remove();
+      if (text) addBubble(text, "bot");
+      busy = false;
+      if (after) after();
+      if (chips) setChips(chips);
+      scrollDown();
+    }, 550);
+  }
+
+  var HOME_CHIPS = ["Book a sample job", "What does it cost?", "How does it work?"];
+
+  function greet() {
+    greeted = true;
+    reply(
+      "I'm <b>Jobbie</b> — the front desk. I answer, qualify, and book while the crew's on the tools. " +
+      "Want to watch me book a sample job, or ask me something first?",
+      HOME_CHIPS
+    );
+  }
+
+  function openChat(action) {
+    chat.classList.add("open");
+    launcher.style.display = "none";
+    launcher.setAttribute("aria-expanded", "true");
+    if (!greeted) {
+      greet();
+      if (action) {
+        setTimeout(function () { runAction(action, true); }, 700);
+      }
+    } else if (action) {
+      runAction(action, true);
+    }
+    setTimeout(function () { input.focus(); }, 60);
+  }
+
+  function closeChat() {
+    chat.classList.remove("open");
+    launcher.style.display = "";
+    launcher.setAttribute("aria-expanded", "false");
+    launcher.focus();
+  }
+
+  launcher.addEventListener("click", function () { openChat(); });
+  closeBtn.addEventListener("click", closeChat);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && chat.classList.contains("open")) closeChat();
+  });
+
+  document.querySelectorAll("[data-open-chat]").forEach(function (el) {
+    el.addEventListener("click", function () { openChat(); });
+  });
+  document.querySelectorAll("[data-chat-action]").forEach(function (el) {
+    el.addEventListener("click", function () { openChat(el.getAttribute("data-chat-action")); });
+  });
+
+  /* ---------- canned answers ---------- */
+
+  function priceAnswer() {
+    reply(
+      "Published founding rate — <b>first 10 founding contractors only</b>: <b>$497 setup + $247/month</b>, locked a full year. " +
+      "Half the setup to start, half when you're live. No job booked in your first 60 days, month three's free.<br><br>" +
+      "Anything custom beyond that, our team will confirm it — I don't quote past the published rate. " +
+      "Call or text our team: <a href=\"tel:+14137680630\">" + PHONE + "</a>.",
+      (step && step !== "confirm") ? ["Keep booking", "Contact our team"] : ["Book a sample job", "Contact our team"]
+    );
+  }
+
+  function howAnswer() {
+    reply(
+      "Simple. Customer reaches out — website chat, or a missed call I text back in about 30 seconds. " +
+      "I qualify them: town, job, urgency, name, phone. I book it. The owner gets a text and a calendar entry. " +
+      "Nights, weekends — any hour.",
+      ["Book a sample job", "What does it cost?"]
+    );
+  }
+
+  function teamAnswer() {
+    reply(
+      "Our team at Rapid Front Desk can take it from here. Call or text <a href=\"tel:+14137680630\">" + PHONE + "</a>, " +
+      "or email <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a>. We'll give you a straight answer.",
+      (step && step !== "confirm") ? ["Keep booking"] : HOME_CHIPS
+    );
+  }
+
+  function runAction(action, silent) {
+    if (action === "booking") startBooking(silent);
+    else if (action === "price") { if (!silent) addBubble("What does it cost?", "me"); priceAnswer(); }
+  }
+
+  /* ---------- sample booking flow ---------- */
+
+  var STEPS = {
+    service: {
+      ask: "Let's run it like a real call. What's the job?",
+      chips: ["Roof leak", "No heat", "Clogged drain", "Remodel estimate"]
+    },
+    town: {
+      ask: "Got it. What town is the job in?",
+      chips: []
+    },
+    urgency: {
+      ask: "How urgent is it?",
+      chips: ["Today — it's bad", "This week", "Just planning"]
+    },
+    name: {
+      ask: "Name for the booking?",
+      chips: []
+    },
+    phone: {
+      ask: "Best number to confirm on?",
+      chips: []
+    },
+    time: {
+      ask: "Last thing — when works for the visit?",
+      chips: ["Tomorrow morning", "Tomorrow afternoon", "Saturday"]
+    }
+  };
+  var ORDER = ["service", "town", "urgency", "name", "phone", "time"];
+
+  function startBooking(silent) {
+    booking = {};
+    step = "service";
+    if (!silent) { /* user bubble already added by caller */ }
+    reply("On it — sample booking, start to finish. " + STEPS.service.ask, STEPS.service.chips);
+  }
+
+  function askStep() {
+    var s = STEPS[step];
+    reply(s.ask, s.chips);
+  }
+
+  function advance(value) {
+    booking[step] = value;
+    var idx = ORDER.indexOf(step);
+    if (idx < ORDER.length - 1) {
+      step = ORDER[idx + 1];
+      askStep();
+    } else {
+      step = "confirm";
+      reply(
+        "Here's what I've got:<br><br>" +
+        "<b>" + esc(booking.service) + "</b> · " + esc(booking.town) + "<br>" +
+        esc(booking.urgency) + " · " + esc(booking.time) + "<br>" +
+        esc(booking.name) + " · " + esc(booking.phone) + "<br><br>" +
+        "Book it?",
+        ["Book it", "Start over"]
+      );
+    }
+  }
+
+  function finishBooking() {
+    step = null;
+    reply("Booked. Confirmation text goes to the customer — and this lands on the owner's phone:", null, function () {
+      var card = document.createElement("div");
+      card.className = "owner-card";
+      card.innerHTML =
+        "<div class=\"oc-label\">Text to the owner · sample</div>" +
+        "<div class=\"oc-title\">New booking</div>" +
+        "<div class=\"oc-meta\">" + esc(booking.service) + " · " + esc(booking.town) + " · " + esc(booking.time) + "<br>" +
+        esc(booking.name) + " · " + esc(booking.phone) + " · " + esc(booking.urgency) + "<br>" +
+        "Calendar entry made.</div>";
+      body.appendChild(card);
+      scrollDown();
+      setTimeout(function () {
+        reply(
+          "That's the whole job — answered, qualified, booked, texted. " +
+          "On your site, that runs every hour of the week. Want the numbers, or to talk to our team?",
+          ["What does it cost?", "Contact our team", "Run it again"]
+        );
+      }, 650);
+    });
+  }
+
+  /* ---------- routing ---------- */
+
+  function isPriceQ(t) {
+    return /(price|cost|how much|charge|fee|pay|expensive|rate|\$)/.test(t);
+  }
+
+  function handleUser(raw) {
+    var text = (raw || "").trim();
+    if (!text || busy) return;
+    addBubble(esc(text), "me");
+    var t = text.toLowerCase();
+
+    /* global intents that work anywhere */
+    if (t === "contact our team" || /\b(human|real person|owner|call you|phone number|contact|team)\b/.test(t) && !step) {
+      teamAnswer(); return;
+    }
+    if (t === "keep booking") { askStep(); return; }
+    if (t === "run it again" || t === "start over" || t === "book a sample job" ||
+        /\b(book|booking|sample|demo|try it)\b/.test(t) && !step) {
+      startBooking(true); return;
+    }
+    if (isPriceQ(t)) { priceAnswer(); return; }
+    if (!step && /(how (does|do|it)|work|what do you do|explain)/.test(t)) { howAnswer(); return; }
+    if (!step && /(guarantee|60 days|month three|free month)/.test(t)) {
+      reply("Straight deal: <b>no job booked in your first 60 days, month three is free.</b> " +
+            "That's on top of the founding rate — $497 setup + $247/month, locked a year.",
+            ["Book a sample job", "Contact our team"]);
+      return;
+    }
+    if (!step && /(website|site|keep my|my number)/.test(t)) {
+      reply("Two doors, same price. <b>Reinvent it</b> — we rebuild your site around me, design free. " +
+            "Or <b>bolt it on</b> — I go on your current site exactly as it stands, and it stays yours. " +
+            "Your phone number stays untouched either way.",
+            ["What does it cost?", "Book a sample job"]);
+      return;
+    }
+    if (!step && /^(hi|hey|hello|yo)\b/.test(t)) {
+      reply("Hey. I'm Jobbie, on duty. Book a sample job, or ask me what it costs — your call.", HOME_CHIPS);
+      return;
+    }
+
+    /* inside the booking flow */
+    if (step === "confirm") {
+      if (/(book|yes|confirm|do it|good|ok)/.test(t)) { finishBooking(); return; }
+      reply("Say the word and I'll book it — or start over.", ["Book it", "Start over"]);
+      return;
+    }
+    if (step) {
+      if (step === "phone") {
+        var digits = text.replace(/\D/g, "");
+        if (digits.length < 7) {
+          reply("Need a real number to book it — area code and all. Try again?", []);
+          return;
+        }
+      }
+      advance(text);
+      return;
+    }
+
+    /* fallback: never guess, route to our team */
+    reply(
+      "That one's above my pay grade — I don't guess on the business. " +
+      "Our team will give you the straight answer: <a href=\"tel:+14137680630\">" + PHONE + "</a> " +
+      "or <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a>. " +
+      "Meanwhile, want to see me book a sample job?",
+      HOME_CHIPS
+    );
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = input.value;
+    input.value = "";
+    handleUser(v);
+  });
+})();
+</script>
+</body>
+</html>
